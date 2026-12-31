@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This is a Hugo + Hyas Doks static blog deployed to GitHub Pages.
+This is a Hugo + Hyas Doks static blog deployed to Cloudflare Workers Static Assets (`https://blog.cjlaidevlife.com/`) via `wrangler.jsonc` and `.github/workflows/deploy-github.yml`.
 
 ## Automated Checks (Run Before Declaring Done)
 
