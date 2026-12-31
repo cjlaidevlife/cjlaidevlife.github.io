@@ -1,17 +1,21 @@
-# Deploy your Hyas site to GitHub Pages
+# CI verification and GitHub Pages deployment
 
-name: GitHub Pages
+name: CI & GitHub Pages
 
 on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
 
 jobs:
-  deploy:
+  verify:
     runs-on: ubuntu-22.04
     permissions:
-      contents: write
+      contents: read
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -22,20 +26,54 @@ jobs:
           hugo-version: '0.127.0'
           extended: true
 
-      - name: Setup node@
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: 'npm'
           cache-dependency-path: '**/package-lock.json'
 
-      - run: npm ci
+      - name: Install dependencies
+        run: npm ci
 
-      - run: hugo --minify
+      - name: Run unit tests
+        run: npm test
+
+      - name: Run linters
+        run: npm run lint
+
+      - name: Validate front matter and local images
+        run: npm run check:frontmatter
+
+      - name: Build production site
+        run: npm run build
+
+      - name: Verify built HTML and internal links
+        run: npm run verify:build
+
+      - name: Upload built site artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-site
+          path: ./public
+          retention-days: 1
+
+  deploy:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - name: Download built site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: public-site
+          path: ./public
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3.9.2
-        if: github.ref == 'refs/heads/main'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./public
