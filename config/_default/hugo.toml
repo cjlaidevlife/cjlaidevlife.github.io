@@ -12,7 +12,7 @@ hasCJKLanguage = true
 timeZone = "Asia/Taipei"
 
 [permalinks]
-  posts = "/posts/:slug/"
+  posts = "/posts/:contentbasename/"
 
 [outputs]
   home = ["HTML", "RSS", "LLMS"]
