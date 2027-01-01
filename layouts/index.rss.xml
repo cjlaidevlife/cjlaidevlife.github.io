@@ -19,8 +19,8 @@
       {{- with .Params.topic }}
       <category>{{ . }}</category>
       {{- end }}
-      <description>{{ (.Params.summary | default (.Plain | truncate 200)) | html }}</description>
-      <content:encoded><![CDATA[{{ .Content }}]]></content:encoded>
+      <description>{{ .Params.summary | default (.Plain | truncate 200) }}</description>
+      <content:encoded>{{ printf "<![CDATA[%s]]>" (.Content | replaceRE "]]>" "]]]]><![CDATA[>") | safeHTML }}</content:encoded>
     </item>
     {{- end }}
   </channel>

@@ -52,6 +52,21 @@ export function resolvePublicPath(publicDir, htmlFile, ref) {
   return candidates;
 }
 
+export function validateRssXml(xml) {
+  const errors = [];
+  if (xml.includes('&lt;![CDATA[')) {
+    errors.push('Found escaped "&lt;![CDATA[" sequence (broken CDATA wrapper)');
+  }
+  const stripped = xml.replace(/<!\[CDATA\[[\s\S]*?\]\]>/g, '');
+  if (stripped.includes(']]>')) {
+    errors.push('Found stray "]]>" sequence outside CDATA section');
+  }
+  if (!xml.includes('<rss') || !xml.includes('</rss>')) {
+    errors.push('Missing <rss> root element');
+  }
+  return errors;
+}
+
 export function verifyBuild(publicDir = PUBLIC_DIR) {
   if (!fs.existsSync(publicDir)) {
     return {
@@ -64,6 +79,15 @@ export function verifyBuild(publicDir = PUBLIC_DIR) {
   const failures = [];
   if (!fs.existsSync(indexPath)) {
     failures.push({ file: 'public/index.html', errors: ['Missing built homepage public/index.html'] });
+  }
+
+  const rssPath = path.join(publicDir, 'index.xml');
+  if (fs.existsSync(rssPath)) {
+    const rssXml = fs.readFileSync(rssPath, 'utf8');
+    const rssErrors = validateRssXml(rssXml);
+    if (rssErrors.length > 0) {
+      failures.push({ file: 'public/index.xml', errors: rssErrors });
+    }
   }
 
   const htmlFiles = walkHtmlFiles(publicDir);

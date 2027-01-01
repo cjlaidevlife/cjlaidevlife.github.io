@@ -6,7 +6,7 @@ import {
   parseFrontmatter,
   validateMarkdownFile,
 } from '../scripts/check-frontmatter.mjs';
-import { extractLocalRefs, resolvePublicPath } from '../scripts/verify-build.mjs';
+import { extractLocalRefs, resolvePublicPath, validateRssXml } from '../scripts/verify-build.mjs';
 
 test('parseFrontmatter reads YAML key/value pairs and strips quotes', () => {
   const md = '---\ntitle: "Hello World"\ndate: 2026-12-30T10:00:00+08:00\ndraft: false\n---\n\nBody text';
@@ -82,4 +82,18 @@ test('validateMarkdownFile rejects invalid type and topic', () => {
   assert.match(errors[0], /type/);
   assert.match(errors[1], /topic/);
 });
+
+test('validateRssXml catches escaped CDATA and stray ]]>', () => {
+  const broken = '<rss><channel><item><content:encoded>&lt;![CDATA[<p>hi</p>]]></content:encoded></item></channel></rss>';
+  const errors = validateRssXml(broken);
+  assert.equal(errors.length, 2);
+  assert.match(errors[0], /CDATA/);
+  assert.match(errors[1], /\]\]>/);
+});
+
+test('validateRssXml passes valid RSS with CDATA content', () => {
+  const valid = '<?xml version="1.0"?><rss><channel><item><content:encoded><![CDATA[<p>hi</p>]]></content:encoded></item></channel></rss>';
+  assert.deepEqual(validateRssXml(valid), []);
+});
+
 
