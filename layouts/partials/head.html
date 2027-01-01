@@ -13,14 +13,12 @@
 <title>{{ $title }}</title>
 
 {{- $description := site.Params.description -}}
-{{- with .Params.summary -}}
-  {{- $description = . -}}
-{{- else with .Params.description -}}
-  {{- $description = . -}}
-{{- else if .IsPage -}}
-  {{- with .Summary -}}
-    {{- $description = . | plainify | truncate 140 -}}
-  {{- end -}}
+{{- if .Params.summary -}}
+  {{- $description = .Params.summary -}}
+{{- else if .Params.description -}}
+  {{- $description = .Params.description -}}
+{{- else if and .IsPage .Summary -}}
+  {{- $description = .Summary | plainify | truncate 140 -}}
 {{- end -}}
 <meta name="description" content="{{ $description }}">
 <link rel="canonical" href="{{ .Permalink }}">
