@@ -13,6 +13,7 @@
     "lint:md": "markdownlint-cli2 \"content/**/*.md\"",
     "lint": "npm run lint:js && npm run lint:css && npm run lint:md",
     "check:frontmatter": "node scripts/check-frontmatter.mjs",
+    "process:images": "python3 scripts/process-images.py",
     "test": "node --test",
     "build": "hugo --minify --gc",
     "verify:build": "node scripts/verify-build.mjs",
