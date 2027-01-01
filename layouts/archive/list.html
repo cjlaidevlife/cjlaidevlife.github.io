@@ -1,0 +1,74 @@
+{{ define "main" }}
+  <section class="archive">
+    <h1 class="page-title">{{ .Title }}</h1>
+
+    <div class="topic-filter" role="group" aria-label="依母題篩選">
+      <button type="button" class="filter-btn is-active" data-topic="all">全部</button>
+      {{- range site.Params.topics }}
+        <button type="button" class="filter-btn" data-topic="{{ . }}">{{ . }}</button>
+      {{- end }}
+    </div>
+
+    {{- $posts := where site.RegularPages "Section" "posts" -}}
+    {{- if gt (len $posts) 0 -}}
+      {{- range $posts.GroupByDate "2006" }}
+        <section class="archive-year" data-year="{{ .Key }}">
+          <h2 class="archive-year-title">{{ .Key }}</h2>
+          <ul class="archive-list">
+            {{- range .Pages }}
+              <li class="archive-item" data-topic="{{ .Params.topic | default "" }}">
+                <time class="archive-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01.02" }}</time>
+                <a class="archive-link" href="{{ .RelPermalink }}">
+                  {{- if .Title -}}
+                    {{ .Title }}
+                  {{- else -}}
+                    {{ .Plain | truncate 42 }}
+                  {{- end -}}
+                </a>
+                {{- with .Params.topic }}
+                  <span class="archive-topic">{{ . }}</span>
+                {{- end }}
+              </li>
+            {{- end }}
+          </ul>
+        </section>
+      {{- end }}
+      <p class="empty-state" id="archive-empty" hidden>這個母題還沒有內容。</p>
+    {{- else -}}
+      <p class="empty-state">尚未有歸檔內容。</p>
+    {{- end -}}
+  </section>
+
+  <script>
+    (function () {
+      var buttons = document.querySelectorAll('.filter-btn');
+      var years = document.querySelectorAll('.archive-year');
+      var empty = document.getElementById('archive-empty');
+      if (!buttons.length) return;
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-topic');
+          buttons.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+
+          var totalVisible = 0;
+          years.forEach(function (yearEl) {
+            var items = yearEl.querySelectorAll('.archive-item');
+            var yearVisible = 0;
+            items.forEach(function (item) {
+              var match = target === 'all' || item.getAttribute('data-topic') === target;
+              item.hidden = !match;
+              if (match) {
+                yearVisible++;
+                totalVisible++;
+              }
+            });
+            yearEl.hidden = yearVisible === 0;
+          });
+          if (empty) empty.hidden = totalVisible > 0;
+        });
+      });
+    })();
+  </script>
+{{ end }}

@@ -68,3 +68,18 @@ test('resolvePublicPath expands extensionless routes to index.html and .html', (
     `${path.join('/site/public', 'blog/post')}.html`,
   ]);
 });
+
+test('validateMarkdownFile allows fragment without title', () => {
+  const md = '---\ndate: 2027-01-01T18:00:00+08:00\ntype: "fragment"\ntopic: "漫遊"\ndraft: false\n---\n\n雨後巷口的咖啡味。\n';
+  const errors = validateMarkdownFile('/repo/content/posts/2027-01-01-rain.md', md);
+  assert.deepEqual(errors, []);
+});
+
+test('validateMarkdownFile rejects invalid type and topic', () => {
+  const md = '---\ntitle: "Bad"\ndate: 2027-01-01\ntype: "essay"\ntopic: "科技"\n---\n\nBody\n';
+  const errors = validateMarkdownFile('/repo/content/posts/bad.md', md);
+  assert.equal(errors.length, 2);
+  assert.match(errors[0], /type/);
+  assert.match(errors[1], /topic/);
+});
+

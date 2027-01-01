@@ -81,7 +81,21 @@ export function validateMarkdownFile(filePath, content, options = {}) {
     return errors;
   }
 
-  if (!frontmatter.title || frontmatter.title.trim() === '') {
+  const normalizedPath = filePath.replaceAll('\\', '/');
+  const isPost = normalizedPath.includes('/content/posts/');
+  const allowedTypes = new Set(['note', 'fragment']);
+  const allowedTopics = new Set(['漫遊', '思緒', '書頁', '減法']);
+
+  if (isPost && frontmatter.type && !allowedTypes.has(frontmatter.type)) {
+    errors.push(`Front matter field "type" must be "note" or "fragment", got: ${frontmatter.type}`);
+  }
+
+  if (isPost && frontmatter.topic && !allowedTopics.has(frontmatter.topic)) {
+    errors.push(`Front matter field "topic" must be one of 漫遊/思緒/書頁/減法, got: ${frontmatter.topic}`);
+  }
+
+  const isFragment = isPost && frontmatter.type === 'fragment';
+  if (!isFragment && (!frontmatter.title || frontmatter.title.trim() === '')) {
     errors.push('Front matter field "title" is required and cannot be empty');
   }
 

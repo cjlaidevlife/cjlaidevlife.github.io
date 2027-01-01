@@ -1,0 +1,13 @@
+# {{ site.Title }}
+
+> {{ site.Params.description }}
+
+- 首頁: {{ site.BaseURL }}
+- 歸檔: {{ "archive/" | absURL }}
+- 關於: {{ "about/" | absURL }}
+- RSS: {{ "index.xml" | absURL }}
+
+## 文章清單
+{{ range where site.RegularPages "Section" "posts" }}
+- [{{ if .Title }}{{ .Title }}{{ else }}{{ .Date.Format "2006-01-02" }} 碎片{{ end }}]({{ .Permalink }}) ({{ .Date.Format "2006-01-02" }}{{ with .Params.topic }} · {{ . }}{{ end }}){{ with .Params.summary }}: {{ . }}{{ end }}
+{{- end }}

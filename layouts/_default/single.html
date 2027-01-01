@@ -1,0 +1,38 @@
+{{ define "main" }}
+  <article class="post{{ if eq (.Params.type | default "note") "fragment" }} post-fragment{{ end }}">
+    <header class="post-header">
+      <div class="entry-meta">
+        <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006.01.02" }}</time>
+        {{- with .Params.topic }}
+          <span class="entry-topic">{{ . }}</span>
+        {{- end }}
+      </div>
+      {{- with .Title }}
+        <h1 class="post-title">{{ . }}</h1>
+      {{- end }}
+    </header>
+
+    <div class="post-body prose">
+      {{ .Content }}
+    </div>
+
+    {{- $prev := .PrevInSection -}}
+    {{- $next := .NextInSection -}}
+    {{- if or $prev $next }}
+      <nav class="post-nav" aria-label="文章導覽">
+        <div class="post-nav-item post-nav-prev">
+          {{- with $prev }}
+            <span class="post-nav-label">上一篇</span>
+            <a href="{{ .RelPermalink }}">{{ .Title | default (.Date.Format "2006.01.02") }}</a>
+          {{- end }}
+        </div>
+        <div class="post-nav-item post-nav-next">
+          {{- with $next }}
+            <span class="post-nav-label">下一篇</span>
+            <a href="{{ .RelPermalink }}">{{ .Title | default (.Date.Format "2006.01.02") }}</a>
+          {{- end }}
+        </div>
+      </nav>
+    {{- end }}
+  </article>
+{{ end }}

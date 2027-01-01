@@ -1,0 +1,62 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+
+{{- $title := site.Title -}}
+{{- if not .IsHome -}}
+  {{- $pageTitle := .Title -}}
+  {{- if not $pageTitle -}}
+    {{- $pageTitle = .Date.Format "2006-01-02" -}}
+  {{- end -}}
+  {{- $title = printf "%s · %s" $pageTitle site.Title -}}
+{{- end -}}
+<title>{{ $title }}</title>
+
+{{- $description := site.Params.description -}}
+{{- if .Params.summary -}}
+  {{- $description = .Params.summary -}}
+{{- else if .Params.description -}}
+  {{- $description = .Params.description -}}
+{{- else if and .IsPage .Summary -}}
+  {{- $description = .Summary | plainify | truncate 140 -}}
+{{- end -}}
+<meta name="description" content="{{ $description }}">
+<link rel="canonical" href="{{ .Permalink }}">
+
+<!-- OpenGraph / Twitter Card -->
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $description }}">
+
+<!-- RSS -->
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ "index.xml" | absURL }}">
+
+<!-- Favicon -->
+{{- with resources.Get "favicon.svg" }}
+<link rel="icon" type="image/svg+xml" href="{{ .RelPermalink }}">
+{{- end }}
+{{- with resources.Get "favicon.ico" }}
+<link rel="icon" href="{{ .RelPermalink }}" sizes="any">
+{{- end }}
+
+<!-- Theme init (prevent flash) -->
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+
+<!-- Styles -->
+{{- $css := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

@@ -1,0 +1,12 @@
+<header class="site-header">
+  <a class="site-title" href="/">{{ site.Title }}</a>
+  <nav class="site-nav" aria-label="主導覽">
+    {{- range site.Menus.main }}
+      <a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
+    {{- end }}
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切換深淺色模式" title="切換深淺色模式">
+      <span class="theme-toggle-light" aria-hidden="true">夜</span>
+      <span class="theme-toggle-dark" aria-hidden="true">晝</span>
+    </button>
+  </nav>
+</header>
