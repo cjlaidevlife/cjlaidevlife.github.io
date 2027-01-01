@@ -5,9 +5,11 @@
     <div class="topic-filter" role="group" aria-label="依母題篩選">
       <button type="button" class="filter-btn is-active" data-topic="all">全部</button>
       {{- range site.Params.topics }}
-        <button type="button" class="filter-btn" data-topic="{{ . }}">{{ . }}</button>
+        {{- $desc := index site.Params.topicDescriptions . | default "" -}}
+        <button type="button" class="filter-btn" data-topic="{{ . }}" data-desc="{{ $desc }}">{{ . }}</button>
       {{- end }}
     </div>
+    <p class="topic-desc" id="topic-desc" hidden></p>
 
     {{- $posts := where site.RegularPages "Section" "posts" -}}
     {{- if gt (len $posts) 0 -}}
@@ -44,13 +46,25 @@
       var buttons = document.querySelectorAll('.filter-btn');
       var years = document.querySelectorAll('.archive-year');
       var empty = document.getElementById('archive-empty');
+      var topicDesc = document.getElementById('topic-desc');
       if (!buttons.length) return;
 
       buttons.forEach(function (btn) {
         btn.addEventListener('click', function () {
           var target = btn.getAttribute('data-topic');
+          var desc = btn.getAttribute('data-desc') || '';
           buttons.forEach(function (b) { b.classList.remove('is-active'); });
           btn.classList.add('is-active');
+
+          if (topicDesc) {
+            if (target === 'all' || !desc) {
+              topicDesc.textContent = '';
+              topicDesc.hidden = true;
+            } else {
+              topicDesc.textContent = desc;
+              topicDesc.hidden = false;
+            }
+          }
 
           var totalVisible = 0;
           years.forEach(function (yearEl) {
