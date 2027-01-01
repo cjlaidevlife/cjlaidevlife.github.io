@@ -3,7 +3,7 @@
 > {{ site.Params.description }}
 
 - 首頁: {{ site.BaseURL }}
-- 歸檔: {{ "archive/" | absURL }}
+- 回顧: {{ "archive/" | absURL }}
 - 關於: {{ "about/" | absURL }}
 - RSS: {{ "index.xml" | absURL }}
 

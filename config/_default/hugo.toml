@@ -24,7 +24,7 @@ timeZone = "Asia/Taipei"
 
 [menu]
   [[menu.main]]
-    name = "歸檔"
+    name = "回顧"
     url = "/archive/"
     weight = 10
 
