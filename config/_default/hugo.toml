@@ -1,86 +1,47 @@
 title = "芥末轟炸雞の手帳"
-baseurl = "http://localhost/"
-canonifyURLs = false
-disableAliases = true
-disableHugoGeneratorInject = true
-# disableKinds = ["taxonomy", "term"]
+baseURL = "https://blog.cjlaidevlife.com/"
+languageCode = "zh-Hant"
+defaultContentLanguage = "zh-Hant"
 enableEmoji = true
-enableGitInfo = false
 enableRobotsTXT = true
-languageCode = "en-US"
-paginate = 10
-rssLimit = 10
-summarylength = 20 # 70 (default)
+enableGitInfo = false
+disableHugoGeneratorInject = true
+disableKinds = ["taxonomy", "term"]
+summaryLength = 80
+rssLimit = 50
+hasCJKLanguage = true
+timeZone = "Asia/Taipei"
 
-# Multilingual
-defaultContentLanguage = "en"
-disableLanguages = ["de", "nl"]
-defaultContentLanguageInSubdir = false
-
-copyRight = "Copyright (c) 2020-2024 Hyas"
-
-[build.buildStats]
-  enable = true
+[permalinks]
+  posts = "/posts/:slug/"
 
 [outputs]
-  home = ["HTML", "RSS", "searchIndex"]
-  section = ["HTML", "RSS", "SITEMAP"]
+  home = ["HTML", "RSS", "LLMS"]
+  section = ["HTML"]
+  page = ["HTML"]
 
-[outputFormats.searchIndex]
-  mediaType = "application/json"
-  baseName = "search-index"
+[outputFormats.LLMS]
+  mediaType = "text/plain"
+  baseName = "llms"
   isPlainText = true
   notAlternative = true
 
-# Add output format for section sitemap.xml
-[outputFormats.SITEMAP]
-  mediaType = "application/xml"
-  baseName = "sitemap"
-  isHTML = false
-  isPlainText = true
-  noUgly = true
-  rel  = "sitemap"
+[menu]
+  [[menu.main]]
+    name = "歸檔"
+    url = "/archive/"
+    weight = 10
 
-[sitemap]
-  changefreq = "monthly"
-  filename = "sitemap.xml"
-  priority = 0.5
+  [[menu.main]]
+    name = "關於"
+    url = "/about/"
+    weight = 20
 
-[caches]
-  [caches.getjson]
-    dir = ":cacheDir/:project"
-    maxAge = -1 # "30m"
+  [[menu.main]]
+    name = "RSS"
+    url = "/index.xml"
+    weight = 30
 
-[taxonomies]
-  contributor = "contributors"
-  category = "categories"
-  tag = "tags"
-
-[permalinks]
-  blog = "/blog/:slug/"
-  docs = "/docs/:sections[1:]/:slug/"
-# docs = "/docs/1.0/:sections[1:]/:slug/"
-
-[minify.tdewolff.html]
-  keepWhitespace = false
-
-[related]
-  threshold = 80
-  includeNewer = true
-  toLower = false
-    [[related.indices]]
-      name = "categories"
-      weight = 100
-    [[related.indices]]
-      name = "tags"
-      weight = 80
-    [[related.indices]]
-      name = "date"
-      weight = 10
-
-[imaging]
-  anchor = "Center"
-  bgColor = "#ffffff"
-  hint = "photo"
-  quality = 85
-  resampleFilter = "Lanczos"
+[minify]
+  [minify.tdewolff.html]
+    keepWhitespace = false

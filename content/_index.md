@@ -1,13 +1,10 @@
 ---
-title : "芥末轟炸雞の手帳"
-description: ""
-lead: "職場就像油鍋裡的炸雞一樣，嗶嗶啵啵，燒滾滾!"
-date: 2023-09-07T16:33:54+02:00
-lastmod: 2023-09-07T16:33:54+02:00
+title: "芥末轟炸雞の手帳"
+description: "卸下職稱與效率焦慮的個人思考定稿區——記錄旅途角落、日常靈感碎片與沉澱後的真實觀點。"
+date: 2027-01-01T09:00:00+08:00
 draft: false
-seo:
- title: "芥末轟炸雞の手帳" # custom title (optional)
- description: "" # custom description (recommended)
- canonical: "" # custom canonical URL (optional)
- noindex: false # false (default) or true
 ---
+
+卸下職稱與效率焦慮之後，留一塊安靜的地方放文字。
+
+這裡記錄旅途角落、偶爾冒出的怪念頭，還有把複雜事情變單純的過程。

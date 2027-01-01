@@ -1,0 +1,9 @@
+{{- $dest := .Destination -}}
+{{- $alt := .Text -}}
+{{- $caption := .Title -}}
+<figure class="figure">
+  <img src="{{ $dest | safeURL }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+  {{- with $caption }}
+  <figcaption class="figcaption">{{ . }}</figcaption>
+  {{- end }}
+</figure>
