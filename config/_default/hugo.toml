@@ -1,7 +1,6 @@
 title = "芥末轟炸雞の手帳"
 baseURL = "https://blog.cjlaidevlife.com/"
 languageCode = "zh-Hant"
-defaultContentLanguage = "zh-Hant"
 enableEmoji = true
 enableRobotsTXT = true
 enableGitInfo = false
