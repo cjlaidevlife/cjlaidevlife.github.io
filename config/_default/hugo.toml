@@ -33,11 +33,6 @@ timeZone = "Asia/Taipei"
     url = "/about/"
     weight = 20
 
-  [[menu.main]]
-    name = "RSS"
-    url = "/index.xml"
-    weight = 30
-
 [minify]
   [minify.tdewolff.html]
     keepWhitespace = false
