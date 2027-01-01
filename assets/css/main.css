@@ -407,6 +407,10 @@ a:hover {
   border-bottom: 1px dashed var(--border);
 }
 
+.archive-item[hidden] {
+  display: none;
+}
+
 .archive-date {
   font-size: 0.82rem;
   color: var(--muted);
